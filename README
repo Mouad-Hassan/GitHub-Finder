@@ -1,0 +1,63 @@
+GitHub Finder
+Une application web simple qui permet de rechercher des profils sur GitHub, afficher leurs informations et sauvegarder des favoris (bookmarks).
+
+📸 Aperçu
+🔍 Recherche d’utilisateurs GitHub
+👤 Affichage du profil (avatar, bio, localisation…)
+📦 Affichage des repositories les plus populaires
+🔖 Système de favoris (bookmarks)
+💾 Sauvegarde locale avec localStorage
+⚡ Interface dynamique (loading, erreur, résultats)
+🧠 Fonctionnalités
+
+
+🔎 Recherche utilisateur
+Recherche via l’API GitHub
+Gestion des erreurs (utilisateur introuvable, limite API…)
+
+
+👤 Profil utilisateur
+Avatar
+Nom / pseudo
+Bio
+Localisation
+Statistiques (followers, following, repos)
+
+
+📦 Repositories
+Liste des repos
+Nombre d’étoiles ⭐
+Nombre de forks 🍴
+Langage utilisé
+
+
+🔖 Bookmarks (Favoris)
+Ajouter / supprimer un profil
+Stockage avec localStorage
+Liste persistante même après rechargement
+
+
+⚙️ Technologies utilisées
+HTML5
+CSS3
+JavaScript (Vanilla JS)
+API REST de GitHub
+localStorage
+
+
+📁 Structure du projet
+📦 github-finder
+ ┣ 📄 index.html
+ ┣ 📄 GIT.css
+ ┣ 📄 Git.js
+ ┣ 📄 config.js
+ ┗ 📄 README.md
+ 
+ 
+ 🚀 Installation
+Cloner le projet :
+git clone https://github.com/ton-username/github-finder.git
+Ouvrir le projet :
+cd github-finder
+Lancer dans le navigateur :
+Ouvrir index.html

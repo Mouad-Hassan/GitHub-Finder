@@ -1,60 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitHub Finder UI</title>
-    <link rel="stylesheet" href="GIT.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Finder</title>
+  <link rel="stylesheet" href="GIT.css" />
+</head>
 <body>
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.48 2 12.01c0 4.42 2.865 8.166 6.839 9.49.5.09.683-.217.683-.482 0-.237-.009-.866-.014-1.7-2.782.606-3.369-1.343-3.369-1.343-.455-1.157-1.11-1.466-1.11-1.466-.907-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.53 2.341 1.088 2.91.832.091-.647.349-1.088.635-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.986 1.03-2.686-.104-.253-.447-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.56 9.56 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.026 2.747-1.026.547 1.378.204 2.397.1 2.65.64.7 1.029 1.593 1.029 2.686 0 3.848-2.339 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.338-.012 2.417-.012 2.746 0 .268.18.577.688.48A10.013 10.013 0 0 0 22 12.01C22 6.48 17.523 2 12 2Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <span>GitHub Finder</span>
+    </div>
 
-    <header class="navbar">
-        <div class="logo">
-            <i class="fab fa-github"></i>
-            <span>GitHub Finder</span>
+    <div class="search-bar">
+      <input id="searchInput" type="text" placeholder="Search username..." />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <button id="bookmarksToggleBtn" class="nav-btn">
+      <span>🔖</span>
+      <span>Bookmarks</span>
+      <span id="bookmarkCount" class="badge">0</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <section id="welcomeState" class="state-section">
+      <div class="hero-icon">&gt;_</div>
+      <h1>Scope out any developer.</h1>
+      <p>Enter a GitHub username to view their profile, top repositories, and activity at a glance.</p>
+
+      <div class="suggestions">
+        <span class="suggestions-label">TRY SEARCHING FOR</span>
+        <div class="chips">
+          <button class="suggestion-chip" data-user="torvalds">torvalds</button>
+          <button class="suggestion-chip" data-user="gaearon">gaearon</button>
+          <button class="suggestion-chip" data-user="danabramov">danabramov</button>
+          <button class="suggestion-chip" data-user="leerob">leerob</button>
+          <button class="suggestion-chip" data-user="rich-harris">rich-harris</button>
+          <button class="suggestion-chip" data-user="sindresorhus">sindresorhus</button>
         </div>
-        <button class="bookmark-btn">
-             Bookmarks <span class="badge">1</span>
-        </button>
-    </header>
+      </div>
+    </section>
 
-    <main class="container">
-        <section class="search-section">
-            <div class="search-bar">
-                <input type="text" placeholder="Search GitHub username...">
-                <button class="btn-primary">Search</button>
-            </div>
-        </section>
+    <section id="loadingState" class="state-section hidden">
+      <div class="loader"></div>
+      <p>Loading profile...</p>
+    </section>
 
-        <section class="hero">
-            <i class="fa-solid fa-magnifying-glass big-icon"></i>
-            <h1>Find GitHub Users</h1>
-            <p>Search for any GitHub username to get started</p>
-        </section>
+    <section id="errorState" class="state-section hidden">
+      <div class="error-card">
+        <h2>Oops, something went wrong.</h2>
+        <p id="errorMessage">An error occurred.</p>
+        <button id="retryBtn" class="primary-btn">New search</button>
+      </div>
+    </section>
 
-        <section class="how-it-works">
-            <h2 class="section-title">ℹ️ How it works</h2>
-            
-            <div class="info-list">
-                <div class="info-item">
-                    <h3>🔍 Search</h3>
-                    <p>Enter a GitHub username and press search</p>
-                </div>
-                <div class="info-item">
-                    <h3>⭐ Bookmark</h3>
-                    <p>Save your favorite users for quick access</p>
-                </div>
-                <div class="info-item">
-                    <h3>📊 View Stats</h3>
-                    <p>Check followers, repos, and bio info</p>
-                </div>
-                <div class="info-item">
-                    <h3>📂 Repositories</h3>
-                    <p>See user's top repositories</p>
-                </div>
-            </div>
-        </section>
-    </main>
+    <section id="resultsState" class="hidden">
+      <div class="profile-card">
+        <div class="profile-top">
+          <img id="userAvatar" src="" alt="Avatar" class="avatar" />
+          <div class="profile-info">
+            <h2 id="userName">User Name</h2>
+            <a id="userLogin" href="#" target="_blank">@username</a>
+            <p id="userBio"></p>
+            <p id="userLocation"></p>
+          </div>
 
+          <button id="bookmarkBtn" class="bookmark-btn">
+            <span>🔖</span>
+            <span id="bookmarkBtnText">Ajouter</span>
+          </button>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <span class="stat-value" id="userFollowers">0</span>
+            <span class="stat-label">Followers</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="userFollowing">0</span>
+            <span class="stat-label">Following</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="userRepos">0</span>
+            <span class="stat-label">Repos</span>
+          </div>
+        </div>
+
+        <a id="userGithubLink" href="#" target="_blank" class="github-link">View on GitHub</a>
+      </div>
+
+      <div class="section-title">
+        <h3>Top repositories</h3>
+      </div>
+      <div id="reposList" class="repos-list"></div>
+    </section>
+
+    <section id="bookmarksState" class="hidden">
+      <div class="section-title bookmarks-header">
+        <h3>Saved profiles</h3>
+        <span id="totalBookmarks">0 profil(s)</span>
+      </div>
+
+      <div id="bookmarksList" class="bookmarks-list"></div>
+      <div id="emptyBookmarks" class="empty-state hidden">
+        <p>No bookmarks yet. Search a profile and save it here.</p>
+      </div>
+    </section>
+  </main>
+<script src="config.js"></script>
+  <script src="Git.js"></script>
 </body>
 </html>
